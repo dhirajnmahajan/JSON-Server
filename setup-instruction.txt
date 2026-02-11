@@ -1,0 +1,105 @@
+
+// Steps to run Json server project 
+
+/* 
+
+Demonstration of creating API and testing the 
+Use of API Methods- 1. POST => (use to Send the data )
+                    2. GET <= (use to get the data)
+                    3. PATCH => (use to update the data, it only update the specific data. It doesn't overrride other data)
+                    4. PUT -> (Use to update the data, but keep only the given data and override overall other data)
+
+*/
+
+/**
+    Steps to Set-Up and run the project 
+
+    step-1 : Create a folder  and open 'Terminal' in that folder 
+    Step 2 : Run the following command 
+            $ npm init
+            $ dir 
+            $ npm install -g json-server@0.17.4
+            $ code .
+            $ npm i 
+            $ npm install json-server@0.17.4
+
+    step 3 : Open VS code and install extension 'Rest Client'
+            DO changes in package.json file 
+            [in the script add the following line  ]
+
+           "start": "json-server --watch db.json --port 5000"  
+
+
+
+    step 3 : VS code Editor, create the files, extension as 
+            file=> db.json 
+            file=> test.http
+
+    step 4 : In db.json file write the following code 
+            {
+                "products":[]
+            }
+
+            This is the simple api of products,
+            if the request is generating through the API methods managed the data which is in products API
+
+
+    step 5 : In test.http file add following code 
+        [ '/products' is the endpoint ]
+
+_______________________
+    Method 1: POST
+        
+        POST http://localhost:5000/products HTTP/1.1
+        content-type: application/json 
+
+        {
+        "id": 22,
+        "name":"Rahul",
+        "age":23
+        }
+        
+
+_________________________
+        Method 2:
+        
+        ### 
+        GET http://localhost:5000/products HTTP/1.1
+        content-type: application/json
+
+__________________________
+        Method 3: PATCH 
+        
+        ###
+        PATCH  http://localhost:5000/products/22 HTTP/1.1
+        content-type: application/json
+
+        {
+        "name":"Dhanesh"
+        }
+
+__________________________
+        Method 4: PUT
+                   
+         ###
+        PUT http://localhost:5000/products/22 HTTP/1.1
+        content-type: application/json
+
+        {
+        "age":25
+        }
+      
+__________________________
+
+        Method 5: Delete [In delete method, we need to provide only the Id after endpoint]
+
+        ### 
+         DELETE http://localhost:5000/products/22 HTTP/1.1
+        content-type: application/json
+
+
+
+
+    {Here ' localhost:5000 ' is the main domain for now , and ' /products '  is the endpoint  }
+
+**/
